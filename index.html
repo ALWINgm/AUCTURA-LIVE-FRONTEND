@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/src/components/img/logo2.jpg" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AUCTURA</title>
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <!-- Razorpay checkout (required for client-side payment UI)
+         Placed before your app bundle so `window.Razorpay` is available. -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Your app entry -->
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
+</html>

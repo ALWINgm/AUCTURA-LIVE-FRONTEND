@@ -1,0 +1,300 @@
+.auction-page {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px;
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* Main Image Card */
+.main-image-card {
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  background: #fff;
+}
+
+.image-container {
+  position: relative;
+  width: 100%;
+  height: 520px;
+  background: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.image-container img.main-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.4s ease;
+  cursor: pointer;
+}
+
+.image-container img.main-image:hover {
+  transform: scale(1.04);
+}
+
+/* Navigation Arrows */
+.arrow-left,
+.arrow-right {
+  position: absolute !important;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.4) !important;
+  color: white !important;
+  border-radius: 50% !important;
+  padding: 8px !important;
+  backdrop-filter: blur(6px);
+  transition: background 0.3s;
+}
+
+.arrow-left:hover,
+.arrow-right:hover {
+  background: rgba(0, 0, 0, 0.6) !important;
+}
+
+.arrow-left {
+  left: 14px;
+}
+
+.arrow-right {
+  right: 14px;
+}
+
+/* Thumbnails Strip */
+.thumbnail-strip {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 14px;
+  background: #fafafa;
+  border-top: 1px solid #eee;
+}
+
+.thumbnail-strip .thumb {
+  min-width: 120px;
+  height: 78px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  transition: transform 0.3s, border 0.3s;
+}
+
+.thumbnail-strip .thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.thumbnail-strip .thumb:hover {
+  transform: scale(1.08);
+  border-color: #3f51b5;
+}
+
+.thumbnail-strip .thumb.active {
+  border-color: #3f51b5;
+  transform: scale(1.08);
+  box-shadow: 0 0 12px rgba(63, 81, 181, 0.3);
+}
+
+/* Auction Info Card */
+.info-card {
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  padding-bottom: 8px;
+}
+
+.bold-title {
+  font-weight: 800 !important;
+  font-size: 1.8rem !important;
+  color: #111;
+}
+
+.desc {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* Glass Style Info Boxes */
+.glass-box {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+  padding: 14px 18px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  margin-top: 16px;
+  transition: transform 0.3s;
+}
+
+.glass-box:hover {
+  transform: translateY(-3px);
+}
+
+.bid-box .bid-label,
+.timer-box .timer-label,
+.end-box .end-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.bid-box .bid-value {
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: #3f51b5;
+}
+
+.timer-box .timer-value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #e91e63;
+}
+
+.end-box .end-value {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #222;
+}
+
+/* Bid Card */
+.bid-card {
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 6px 20px rgba(63, 81, 181, 0.12);
+  border-left: 6px solid #3f51b5;
+}
+
+.section-heading {
+  font-weight: 700 !important;
+  font-size: 1.3rem !important;
+  margin-bottom: 6px;
+  color: #222;
+}
+
+/* Modern Input */
+.bid-input {
+  margin-top: 12px !important;
+  border-radius: 10px !important;
+}
+
+.bid-input input {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+/* Modern Button */
+.modern-btn {
+  text-transform: none !important;
+  font-size: 1.1rem !important;
+  font-weight: 600 !important;
+  padding: 12px !important;
+  border-radius: 12px !important;
+  background: linear-gradient(90deg, #3f51b5, #5c6bc0) !important;
+  color: #fff !important;
+  margin-top: 16px !important;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.modern-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(63, 81, 181, 0.35);
+}
+
+/* Bid History Card */
+.history-card {
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.07);
+  padding-bottom: 10px;
+}
+
+.history-item {
+  padding: 12px 16px !important;
+  margin-top: 12px !important;
+  border-radius: 12px !important;
+  background: #f8f9ff !important;
+  border: 1px solid #e6e9ff !important;
+  transition: transform 0.25s;
+}
+
+.history-item:hover {
+  transform: translateX(6px);
+}
+
+.history-item .h-bid {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #3f51b5;
+}
+
+.history-item .h-user {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #222;
+}
+
+.history-item .h-time {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+/* No bids */
+.no-bids {
+  color: #777;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-align: center;
+  padding: 12px;
+}
+
+/* Modal */
+.modal-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.92);
+  width: 100vw;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+.modal-box img.modal-image {
+  max-width: 90vw;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.close-btn {
+  position: absolute !important;
+  top: 18px;
+  right: 18px;
+  color: white !important;
+  background: rgba(255, 255, 255, 0.15) !important;
+  padding: 6px !important;
+  transition: 0.3s;
+}
+
+.close-btn:hover {
+  background: rgba(255, 255, 255, 0.25) !important;
+}
+
+/* Toast */
+.professional-toast {
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  padding: 12px 24px !important;
+  border-radius: 14px !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(10px);
+}

@@ -1,0 +1,55 @@
+.dashboard-root {
+  min-height: 100vh;
+  background: #020617;
+  color: white;
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(123,97,255,0.15), transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(0,242,255,0.1), transparent 40%);
+}
+
+.dashboard-container {
+  margin-top: 32px;
+}
+
+.glass-wrapper {
+  height: 100%;
+}
+
+.glass-card {
+  padding: 24px;
+  height: 100%;
+  border-radius: 16px;
+  background: rgba(30, 41, 59, 0.4);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  color: white;
+  transition: 0.3s;
+}
+
+.glass-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px rgba(0,242,255,0.1);
+  border: 1px solid rgba(0,242,255,0.2);
+}
+
+.card-header {
+  margin-bottom: 16px;
+}
+
+.card-title {
+  font-weight: 700;
+}
+
+.hero-chart {
+  min-height: 300px;
+}
+
+.pie-chart {
+  height: 200px;
+}
+
+.loader {
+  width: 20%;
+  margin: 40vh auto;
+}

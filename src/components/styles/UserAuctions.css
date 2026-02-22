@@ -1,0 +1,221 @@
+/* ---------- UserAuctions (Refined & Optimized) ---------- */
+
+/* Root wrapper */
+.ua-root {
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto;
+  color: #0b1220;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px;
+  background: linear-gradient(180deg, #fbfdff 0%, #f7f9fb 100%);
+}
+
+/* Tabs */
+.ua-root .MuiTabs-root {
+  margin-bottom: 14px;
+}
+
+/* Grid layout */
+.ua-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+@media (max-width: 1199px) {
+  .ua-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 899px) {
+  .ua-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 599px) {
+  .ua-grid {
+    grid-template-columns: repeat(1, 1fr);
+  }
+}
+
+/* -------------- Card -------------- */
+.ua-card {
+  min-height: 460px;
+  display: flex !important;
+  flex-direction: column !important;
+  border-radius: 12px;
+  border: 1px solid rgba(11, 18, 34, 0.06);
+  background: #fff;
+  transition: .25s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.ua-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 34px rgba(11, 18, 34, 0.08);
+}
+
+/* Image */
+.ua-media {
+  height: 220px !important;
+  /* ↑ IMAGE INCREASED */
+  object-fit: cover !important;
+  background: #eaeaea;
+}
+
+/* Wishlist (if used) */
+.ua-wishlist {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Card content */
+.ua-content {
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+/* Title */
+.ua-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: #111827;
+}
+
+/* Location + pin */
+.ua-location {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.ua-location::before {
+  content: "";
+  width: 13px;
+  height: 13px;
+  background-image: url("data:image/svg+xml;utf8,<svg fill='%236b7280' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5S13.38 11.5 12 11.5z' /></svg>");
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+/* Price row */
+.ua-price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ua-price {
+  font-weight: 800;
+  font-size: 18px;
+  color: #0b2540;
+}
+
+.ua-chip-small {
+  font-size: 12px;
+  height: 24px;
+  padding: 0 8px;
+  font-weight: 700;
+}
+
+/* Hide description */
+.ua-desc {
+  display: none;
+}
+
+/* -------------- Bottom Row -------------- */
+/* This MUST be visible always → spacing improved */
+.ua-bottom {
+  margin-top: auto;
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  /* ← STACKED FOR CLEANER CHIPS */
+  gap: 8px;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* Left group: share + text */
+.ua-bottom-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ua-bottom .MuiIconButton-root {
+  padding: 5px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.05);
+}
+
+/* Bids text */
+.ua-bid-info {
+  font-size: 12px;
+  color: #444;
+  display: flex;
+  gap: 10px;
+}
+
+/* Admin icons (right side) */
+.admin-actions {
+  display: flex;
+  gap: 6px;
+}
+
+/* -------------- Winner Ribbon -------------- */
+.ua-winner-ribbon {
+  position: absolute;
+  top: 14px;
+  left: -40px;
+  transform: rotate(-45deg);
+  background: linear-gradient(90deg, #1fd06a, #19a448);
+  padding: 5px 80px;
+  color: #fff;
+  font-weight: 800;
+  font-size: 12px;
+  pointer-events: none;
+}
+
+.ua-winner-highlight {
+  border: 2px solid rgba(31, 191, 74, 0.25) !important;
+  box-shadow: 0 12px 28px rgba(31, 191, 74, 0.10) !important;
+}
+
+/* Checkbox (Admin) */
+.ua-card .MuiCheckbox-root {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 20;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.10);
+}
+
+/* Mobile adjustments */
+@media (max-width: 599px) {
+  .ua-card {
+    min-height: 400px;
+  }
+
+  .ua-media {
+    height: 180px !important;
+  }
+}

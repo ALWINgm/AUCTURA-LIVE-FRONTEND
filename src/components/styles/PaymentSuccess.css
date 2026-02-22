@@ -1,0 +1,159 @@
+/* src/components/styles/PaymentSuccess.css */
+
+.payment-success-root {
+    min-height: 100vh;
+    background: #f8f9fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    font-family: 'Inter', 'Outfit', sans-serif;
+}
+
+.receipt-container {
+    background: #fff;
+    max-width: 500px;
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #eee;
+}
+
+.receipt-header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    padding: 40px;
+    text-align: center;
+    color: #fff;
+}
+
+.success-icon-wrapper {
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.receipt-body {
+    padding: 40px;
+}
+
+.receipt-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    color: #666;
+    font-size: 0.95rem;
+}
+
+.receipt-row.total {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 2px dashed #eee;
+    color: #1a1a2e;
+    font-weight: 700;
+    font-size: 1.25rem;
+}
+
+.receipt-value {
+    color: #1a1a2e;
+    font-weight: 600;
+}
+
+.receipt-footer {
+    padding: 20px 40px 40px;
+    text-align: center;
+}
+
+.action-btn {
+    border-radius: 12px !important;
+    padding: 12px 24px !important;
+    font-weight: 600 !important;
+    text-transform: none !important;
+    transition: all 0.2s ease !important;
+}
+
+.download-btn {
+    background: #1a1a2e !important;
+    color: #fff !important;
+    margin-bottom: 12px !important;
+}
+
+.download-btn:hover {
+    background: #16213e !important;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(26, 26, 46, 0.2) !important;
+}
+
+.back-btn {
+    color: #666 !important;
+}
+
+/* Receipt Zag-Zag effect at bottom */
+.receipt-container::after {
+    content: "";
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 100%;
+    height: 20px;
+    background-image: linear-gradient(-45deg, transparent 33.33%, #fff 33.33%, #fff 66.66%, transparent 66.66%),
+        linear-gradient(45deg, transparent 33.33%, #fff 33.33%, #fff 66.66%, transparent 66.66%);
+    background-size: 20px 40px;
+    background-position: 0 -20px;
+}
+
+/* OTP and Delivery Status */
+.delivery-status-card {
+    background: #f0f7f0;
+    border: 2px dashed #4caf50;
+    animation: slideUp 0.5s ease-out;
+}
+
+.otp-display-box {
+    font-family: 'Inter', monospace;
+    background: #fff;
+    padding: 10px;
+    border-radius: 12px;
+    display: inline-block;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* Animations */
+@keyframes check {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.animate-check {
+    animation: check 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}

@@ -1,0 +1,313 @@
+/* ---------- GLASS NAV ---------- */
+.nav-glass {
+  background: rgba(255, 255, 255, 0.75) !important;
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+/* ---------- TOOLBAR ---------- */
+.nav-toolbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 20px;
+  min-height: 68px;
+}
+
+/* ---------- LEFT ---------- */
+.nav-left-full {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.nav-logo {
+  height: 40px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.nav-logo:hover {
+  transform: scale(1.05);
+}
+
+/* ---------- SEARCH ---------- */
+.nav-search-inner {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 30px;
+  padding: 4px 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.nav-location {
+  min-width: 150px;
+}
+
+.nav-input {
+  padding: 6px 12px;
+  min-width: 220px;
+}
+
+.nav-search-btn {
+  background: linear-gradient(135deg, #1976d2, #64b5f6);
+  color: white;
+  margin-left: 6px;
+}
+
+/* ---------- RIGHT ---------- */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ---------- SOFT BUTTONS ---------- */
+.btn-soft {
+  text-transform: none !important;
+  font-size: 14.5px !important;
+  font-weight: 500 !important;
+  padding: 6px 14px !important;
+  border-radius: 20px !important;
+  transition: all 0.3s ease !important;
+}
+
+.btn-soft:hover {
+  background: rgba(25, 118, 210, 0.12) !important;
+  transform: translateY(-1px);
+}
+
+/* ADMIN BUTTON */
+.btn-admin {
+  color: #d32f2f !important;
+  background: rgba(211, 47, 47, 0.05) !important;
+  border: 1px solid rgba(211, 47, 47, 0.2) !important;
+}
+
+.btn-admin:hover {
+  background: rgba(211, 47, 47, 0.12) !important;
+  border-color: rgba(211, 47, 47, 0.4) !important;
+}
+
+/* MY AUCTIONS BUTTON */
+.btn-my-auctions {
+  color: #2e7d32 !important;
+  background: rgba(46, 125, 50, 0.05) !important;
+  border: 1px solid rgba(46, 125, 50, 0.2) !important;
+}
+
+.btn-my-auctions:hover {
+  background: rgba(46, 125, 50, 0.12) !important;
+  border-color: rgba(46, 125, 50, 0.4) !important;
+}
+
+/* ---------- AI BUTTON ---------- */
+.ai-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+  border-radius: 22px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(135deg, #5f9cff, #7b5cff);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(95, 156, 255, 0.45);
+  transition: transform 0.3s ease;
+}
+
+.ai-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+/* ---------- AI BRAIN WAVES ---------- */
+.ai-brain {
+  overflow: hidden;
+}
+
+.ai-brain-wave {
+  position: absolute;
+  inset: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.9), transparent 60%);
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.wave-1 {
+  animation-delay: 0s;
+}
+
+.wave-2 {
+  animation-delay: 0.3s;
+}
+
+.wave-3 {
+  animation-delay: 0.6s;
+}
+
+.ai-brain:hover .ai-brain-wave {
+  animation: brainPulse 1.8s ease-out infinite;
+}
+
+@keyframes brainPulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.3);
+    opacity: 0.7;
+  }
+
+  70% {
+    transform: translate(-50%, -50%) scale(8);
+    opacity: 0.1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- AI THINKING ICON ---------- */
+.ai-brain:hover .ai-icon {
+  animation: brainThink 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes brainThink {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+
+  100% {
+    transform: scale(1.12) rotate(3deg);
+  }
+}
+
+/* ---------- AVATAR ---------- */
+.nav-avatar {
+  background: linear-gradient(135deg, #1976d2, #64b5f6);
+  color: #fff;
+  width: 34px;
+  height: 34px;
+}
+
+/* ============================
+   ULTRA-COLORFUL SELL BUTTON
+   ============================ */
+
+/* Outer pill */
+.sell-btn-root {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 20px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  background: #ffffff;
+  position: relative;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  transition: all 150ms ease;
+  overflow: visible;
+}
+
+/* SUPER colorful animated ring */
+.sell-btn-ring {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  padding: 3px;
+  background: conic-gradient(#ff0099,
+      #ff6600,
+      #ffee00,
+      #33dd00,
+      #00ddff,
+      #6633ff,
+      #ff0099);
+  animation: spinRing 3s linear infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* GLOWING PARTNER BUTTON */
+.btn-partner-nav {
+  color: #1b5e20 !important;
+  background: rgba(46, 125, 50, 0.08) !important;
+  border: 1px solid rgba(46, 125, 50, 0.25) !important;
+  font-weight: 700 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  box-shadow: 0 4px 12px rgba(46, 125, 50, 0.1);
+}
+
+.btn-partner-nav:hover {
+  background: rgba(46, 125, 50, 0.15) !important;
+  border-color: rgba(46, 125, 50, 0.4) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 15px rgba(46, 125, 50, 0.2);
+}
+
+/* Glow around the ring */
+.sell-btn-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  filter: blur(10px);
+  background: inherit;
+  opacity: 0.55;
+  animation: spinRing 3s linear infinite reverse;
+  z-index: -1;
+}
+
+/* Inner icon circle */
+.sell-btn-inner {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: inset 0 0 4px rgba(0, 0, 0, 0.15);
+}
+
+/* Text */
+.sell-btn-text {
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 1px;
+  color: #0055ff;
+  /* nice vivid blue */
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+/* Hover effects */
+.sell-btn-root:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+.sell-btn-ring:hover {
+  filter: brightness(1.12);
+}
+
+/* Rotate animation */
+@keyframes spinRing {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}

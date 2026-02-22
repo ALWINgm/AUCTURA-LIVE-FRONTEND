@@ -1,0 +1,55 @@
+.privacy-root {
+  background: #f5f7fb;
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+.privacy-container {
+  max-width: 900px;
+  margin: auto;
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.privacy-title {
+  font-weight: 800;
+}
+
+.privacy-updated {
+  color: #777;
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+.privacy-text {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #444;
+}
+
+.privacy-section {
+  margin-top: 30px;
+}
+
+.privacy-section-title {
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.privacy-section ul {
+  padding-left: 20px;
+  margin-top: 10px;
+}
+
+.privacy-section li {
+  margin-bottom: 8px;
+  color: #444;
+}
+
+.privacy-contact {
+  margin-top: 10px;
+  font-weight: 600;
+}

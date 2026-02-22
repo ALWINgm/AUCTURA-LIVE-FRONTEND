@@ -1,0 +1,346 @@
+/* ================= ULTRA HERO (PARALLAX + IMMERSIVE) ================= */
+.ultra-page {
+    background-color: #0B0B15;
+    color: white;
+    overflow-x: hidden;
+    font-family: 'Inter', sans-serif;
+}
+
+.ultra-hero {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+}
+
+/* Enhanced Layers */
+.layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.layer.sky {
+    background: radial-gradient(circle at 50% 100%, #4a4e69 0%, #0f0c29 70%);
+    z-index: 1;
+}
+
+.layer.clouds {
+    background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.05) 0%, transparent 60%);
+    z-index: 2;
+    animation: driftClouds 60s linear infinite;
+}
+
+@keyframes driftClouds {
+    from {
+        transform: translateX(-10%);
+    }
+
+    to {
+        transform: translateX(10%);
+    }
+}
+
+.layer.mountains {
+    z-index: 3;
+    display: flex;
+    align-items: flex-end;
+}
+
+/* CONTENT CENTERED */
+.ultra-content {
+    z-index: 5;
+    text-align: center;
+    position: relative;
+    top: -50px;
+}
+
+.ultra-content h1 {
+    font-size: 8rem;
+    font-weight: 800;
+    letter-spacing: -2px;
+    margin: 0;
+    background: linear-gradient(to bottom, #d6d3d1, #ffffff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.ultra-content .subtitle {
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 20px;
+}
+
+.ultra-content .desc {
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 20px auto 40px;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.6;
+}
+
+.ultra-content button {
+    padding: 18px 40px;
+    font-size: 1.1rem;
+    background: white;
+    color: #0f0c29;
+    border: none;
+    border-radius: 4px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ultra-content button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(255, 255, 255, 0.4);
+}
+
+/* ================= SECTION STYLES ================= */
+.ultra-section {
+    min-height: 100vh;
+    width: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 0;
+}
+
+/* ================= SEPARATE LEADER ANIMATIONS ================= */
+.leaders-track {
+    display: flex;
+    gap: 50px;
+    padding: 0 10vw;
+}
+
+/* Base Card Style */
+.leader-card-ultra {
+    position: relative;
+    width: 320px;
+    height: 500px;
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    transform-style: preserve-3d;
+    background: #1e1b4b;
+    flex-shrink: 0;
+}
+
+/* Individual Hover Effects & Staggered Entrance */
+.leader-card-ultra:nth-child(1) {
+    transition-delay: 0.1s;
+}
+
+.leader-card-ultra:nth-child(2) {
+    transition-delay: 0.2s;
+}
+
+.leader-card-ultra:nth-child(3) {
+    transition-delay: 0.3s;
+}
+
+.leader-card-ultra:nth-child(4) {
+    transition-delay: 0.4s;
+}
+
+.leader-card-ultra:hover {
+    transform: translateY(-40px) scale(1.05) rotateY(5deg);
+    box-shadow: 20px 20px 60px rgba(0, 0, 0, 0.6), -5px -5px 20px rgba(255, 255, 255, 0.05);
+    z-index: 10;
+}
+
+.leader-card-ultra img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+    filter: brightness(0.9);
+}
+
+.leader-card-ultra:hover img {
+    transform: scale(1.15);
+    filter: brightness(1.1);
+}
+
+.rank-badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    font-weight: 800;
+    color: #fbbf24;
+    letter-spacing: 2px;
+}
+
+.leader-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.6), transparent);
+    padding: 30px 20px;
+    transform: translateY(10px);
+    transition: transform 0.4s ease;
+}
+
+.leader-card-ultra:hover .leader-info {
+    transform: translateY(0);
+}
+
+/* ================= SCROLL REVEAL SECTIONS ================= */
+.section-story {
+    padding: 150px 0;
+    background: #0B0B15;
+    position: relative;
+}
+
+.story-text-box {
+    padding: 60px;
+    border-left: 2px solid #fbbf24;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.02) 0%, transparent 100%);
+}
+
+.story-image-container {
+    height: 600px;
+    width: 100%;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.6);
+    position: relative;
+}
+
+.story-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1s ease;
+}
+
+.story-image-container:hover img {
+    transform: scale(1.05);
+}
+
+/* ================= STATS & FOOTER ================= */
+.section-stats {
+    background: #0f0c29;
+    padding: 100px 0;
+    text-align: center;
+}
+
+.stat-card {
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    transition: transform 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-10px);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.stat-number {
+    font-size: 4rem;
+    font-weight: 900;
+    color: #fbbf24;
+    line-height: 1;
+    margin-bottom: 10px;
+}
+
+.stat-label {
+    font-size: 1.1rem;
+    color: #94a3b8;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.section-footer {
+    min-height: 60vh;
+    background: radial-gradient(circle at 50% 50%, #1e1b4b 0%, #020617 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.glass-panel {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 30px;
+    padding: 50px;
+}
+
+/* Animated Birds */
+.bird {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: white;
+    clip-path: polygon(0 0, 100% 50%, 0 100%, 20% 50%);
+    z-index: 4;
+    opacity: 0.8;
+}
+
+.bird1 {
+    top: 30%;
+    left: -5%;
+    animation: fly1 15s linear infinite;
+}
+
+.bird2 {
+    top: 40%;
+    left: -5%;
+    animation: fly2 18s linear infinite 2s;
+}
+
+@keyframes fly1 {
+    0% {
+        transform: translateX(0) translateY(0) rotate(5deg) scale(0.6);
+    }
+
+    25% {
+        transform: translateX(30vw) translateY(-20px) rotate(0deg) scale(0.8);
+    }
+
+    50% {
+        transform: translateX(60vw) translateY(0px) rotate(-5deg) scale(1);
+    }
+
+    100% {
+        transform: translateX(110vw) translateY(-50px) rotate(0deg) scale(0.6);
+    }
+}
+
+@keyframes fly2 {
+    0% {
+        transform: translateX(0) translateY(0) rotate(10deg) scale(0.5);
+    }
+
+    100% {
+        transform: translateX(110vw) translateY(100px) rotate(-5deg) scale(0.7);
+    }
+}

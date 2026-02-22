@@ -1,0 +1,76 @@
+.delivery-choice-root,
+.delivery-details-root {
+    min-height: 90vh;
+    background: #f8fafc;
+    padding: 60px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.choice-container,
+.details-card {
+    width: 100%;
+    max-width: 900px;
+}
+
+.choice-card {
+    flex: 1;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 2px solid transparent !important;
+    border-radius: 20px !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05) !important;
+}
+
+.choice-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1) !important;
+}
+
+.choice-card.selected {
+    border-color: #1976d2 !important;
+    background: #f0f7ff;
+}
+
+.map-mockup {
+    background: #eef2f6;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #dee4ec;
+}
+
+.address-box {
+    background: #f1f5f9;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px dashed #cbd5e1;
+}
+
+.otp-box {
+    background: #1e293b;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-family: monospace;
+    font-size: 1.5rem;
+    letter-spacing: 4px;
+    font-weight: 900;
+    display: inline-block;
+    margin-top: 10px;
+}
+
+.partner-card {
+    border-radius: 16px !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05) !important;
+    transition: all 0.2s;
+}
+
+.partner-card:hover {
+    transform: scale(1.02);
+}
+
+.status-chip {
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    font-size: 0.7rem !important;
+}

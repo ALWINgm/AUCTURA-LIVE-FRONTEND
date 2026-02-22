@@ -1,0 +1,166 @@
+/* src/components/styles/YouWon.css */
+
+.you-won-root {
+    min-height: 100vh;
+    background: radial-gradient(circle at top right, #1a1a2e, #16213e, #0f3460);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    font-family: 'Outfit', 'Inter', sans-serif;
+    overflow: hidden;
+}
+
+.you-won-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    max-width: 1000px;
+    width: 100%;
+}
+
+.you-won-media-wrapper {
+    background: rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    position: relative;
+}
+
+.you-won-media {
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transition: transform 0.5s ease;
+}
+
+.you-won-media:hover {
+    transform: scale(1.02) rotate(1deg);
+}
+
+.you-won-content {
+    padding: 50px;
+    color: #fff;
+}
+
+.you-won-title {
+    font-size: 3rem !important;
+    font-weight: 900 !important;
+    background: linear-gradient(to right, #ffd700, #ff8c00);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 20px !important;
+}
+
+.you-won-subtitle {
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 40px !important;
+    font-size: 1.1rem !important;
+}
+
+.price-summary-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 40px;
+}
+
+.price-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.price-item:last-child {
+    margin-bottom: 0;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #ffd700;
+}
+
+.you-won-btn {
+    border-radius: 15px !important;
+    padding: 12px 30px !important;
+    font-weight: bold !important;
+    text-transform: none !important;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+}
+
+.pay-btn-full {
+    background: linear-gradient(45deg, #ffd700, #ff8c00) !important;
+    color: #000 !important;
+    box-shadow: 0 10px 20px rgba(255, 140, 0, 0.3) !important;
+}
+
+.pay-btn-full:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(255, 140, 0, 0.5) !important;
+}
+
+.pay-btn-deposit {
+    border-color: #ffd700 !important;
+    color: #ffd700 !important;
+}
+
+.pay-btn-deposit:hover {
+    background: rgba(255, 215, 0, 0.1) !important;
+    transform: translateY(-3px);
+}
+
+.status-badge {
+    background: rgba(76, 175, 80, 0.1);
+    border: 1px solid rgba(76, 175, 80, 0.3);
+    color: #4caf50;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.status-badge.paid {
+    background: rgba(76, 175, 80, 0.2);
+    border-color: #4caf50;
+}
+
+.victory-ribbon {
+    position: absolute;
+    top: 20px;
+    left: -10px;
+    background: #ffd700;
+    color: #000;
+    padding: 8px 30px;
+    font-weight: 900;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3);
+    transform: rotate(-10deg);
+    z-index: 2;
+    border-radius: 5px;
+}
+
+/* Animations */
+@keyframes glow {
+    0% {
+        box-shadow: 0 0 5px rgba(255, 215, 0, 0.2);
+    }
+
+    50% {
+        box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+    }
+
+    100% {
+        box-shadow: 0 0 5px rgba(255, 215, 0, 0.2);
+    }
+}
+
+.glow-effect {
+    animation: glow 3s infinite;
+}

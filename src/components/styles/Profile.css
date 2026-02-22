@@ -1,0 +1,84 @@
+.profile-page {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  background: linear-gradient(180deg, #eef4ff, #f7fbff);
+}
+
+.profile-card {
+  width: 100%;
+  max-width: 1100px;
+  border-radius: 18px;
+}
+
+.profile-left,
+.profile-right {
+  padding: 24px;
+  border-radius: 14px;
+}
+
+.profile-avatar {
+  width: 120px !important;
+  height: 120px !important;
+  background: linear-gradient(135deg, #4b6cb7, #182848);
+  font-size: 36px !important;
+}
+
+.role-pill {
+  background: #eef2ff;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stat-box {
+  padding: 12px;
+  text-align: center;
+  border-radius: 12px;
+}
+
+.camera-badge {
+  background: white;
+  padding: 6px;
+  border-radius: 50%;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.info-icon {
+  color: #4b6cb7;
+}
+
+.kv {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, #4b6cb7, #182848) !important;
+  color: #fff !important;
+}
+
+.btn-secondary {
+  border: 1px solid #cbd5f5 !important;
+}
+
+.btn-edit {
+  background: linear-gradient(90deg, #0f172a, #1e293b) !important;
+  color: #fff !important;
+}
+
+.btn-danger {
+  background: linear-gradient(90deg, #ff6b6b, #d64545) !important;
+  color: #fff !important;
+}

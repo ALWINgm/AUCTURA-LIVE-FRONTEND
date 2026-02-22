@@ -1,0 +1,212 @@
+/* ======================================================
+   GLOBAL RESET
+====================================================== */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: "Poppins", sans-serif;
+
+  /* Footer color to avoid white gap */
+  background: #212121;
+}
+
+#root {
+  min-height: 100%;
+}
+
+/* ======================================================
+   APP FLEX LAYOUT
+====================================================== */
+
+
+.app-content {
+  flex: 1;
+  background: #ffffff;
+}
+
+/* ======================================================
+   LINKS & BUTTONS
+====================================================== */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* ======================================================
+   FLIPKART STYLE FOOTER (EXACT)
+====================================================== */
+.fk-footer {
+  background: #212121;
+  color: #ffffff;
+  font-size: 12px;
+  margin: 0;
+}
+
+/* ---------- TOP FOOTER ---------- */
+.fk-footer-top {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr) 1px repeat(2, 1fr);
+  gap: 24px;
+  padding: 40px 64px;
+}
+
+.fk-footer-top h4 {
+  color: #878787;
+  font-size: 12px;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.fk-footer-top p {
+  margin: 6px 0;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.fk-footer-top p:hover {
+  text-decoration: underline;
+}
+
+.fk-footer-divider {
+  background: #454d5e;
+  width: 1px;
+}
+
+/* ---------- SOCIAL ICONS ---------- */
+.fk-social {
+  display: flex;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.fk-social-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid #878787;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 13px;
+  transition: all 0.2s ease;
+}
+
+.fk-social-icon:hover {
+  background: #ffffff;
+  color: #212121;
+  border-color: #ffffff;
+}
+
+/* ---------- BOTTOM STRIP ---------- */
+.fk-footer-strip {
+  border-top: 1px solid #454d5e;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 64px;
+  background: #212121;
+}
+
+.fk-strip-left {
+  display: flex;
+  gap: 28px;
+}
+
+.fk-strip-left span {
+  cursor: pointer;
+}
+
+.fk-strip-center {
+  color: #bdbdbd;
+}
+
+.fk-strip-right {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.fk-strip-right img {
+  height: 18px;
+  background: #ffffff;
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+
+/* ======================================================
+   ABOUT PAGE
+====================================================== */
+.about-paragraph {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #4a4a4a;
+  margin-bottom: 14px;
+  max-width: 900px;
+}
+
+/* ======================================================
+   TEAM / LEADERS
+====================================================== */
+.leader-card {
+  text-align: center;
+  cursor: pointer;
+}
+
+.leader-image-small {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 24px;
+  margin: 0 auto;
+  display: block;
+}
+
+.leader-name {
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 12px;
+}
+
+.leader-role {
+  font-size: 13px;
+  color: #666;
+}
+
+.leader-modal-image {
+  width: 160px;
+  height: 160px;
+  border-radius: 24px;
+  object-fit: cover;
+}
+
+/* ======================================================
+   MOBILE
+====================================================== */
+@media (max-width: 900px) {
+  .fk-footer-top {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 30px 20px;
+  }
+
+  .fk-footer-strip {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .fk-strip-left {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
