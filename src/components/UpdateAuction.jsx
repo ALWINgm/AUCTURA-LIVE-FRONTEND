@@ -42,10 +42,12 @@ export default function UpdateAuction() {
     category: "",
     location: "",
     video: null, // New video file
+    video2: null, // New video file 2
   });
 
   const [existingImages, setExistingImages] = useState([]); // string[]
   const [existingVideo, setExistingVideo] = useState(""); // string (filename)
+  const [existingVideo2, setExistingVideo2] = useState(""); // string (filename)
   const [replaceImages, setReplaceImages] = useState(false); // when true, uploaded files will replace existingImages
   const [resetBids, setResetBids] = useState(false);
 
@@ -108,10 +110,12 @@ export default function UpdateAuction() {
           category: a.category || "",
           location: a.location || "",
           video: null,
+          video2: null,
         });
 
         setExistingImages(Array.isArray(a.images) ? a.images.slice() : []);
         setExistingVideo(a.video || "");
+        setExistingVideo2(a.video2 || "");
         setReplaceImages(false); // default keep existing images
       } catch (err) {
         console.error(err);
@@ -160,6 +164,17 @@ export default function UpdateAuction() {
     setInput((prev) => ({ ...prev, video: null }));
   };
 
+  const handleVideo2 = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      setInput((prev) => ({ ...prev, video2: file }));
+    }
+  };
+
+  const removeNewVideo2 = () => {
+    setInput((prev) => ({ ...prev, video2: null }));
+  };
+
   const moveImage = (index, direction) => {
     setInput((prev) => {
       const newImages = [...prev.images];
@@ -198,6 +213,9 @@ export default function UpdateAuction() {
 
     if (input.video) {
       fd.append("video", input.video);
+    }
+    if (input.video2) {
+      fd.append("video2", input.video2);
     }
 
     try {
@@ -534,17 +552,14 @@ export default function UpdateAuction() {
               </Paper>
 
               <Paper elevation={0} sx={{ p: 4, borderRadius: 4, bgcolor: '#fff', border: '1px solid #e2e8f0', mt: 3 }}>
-                <div className="form-section-title">
-                  <Typography variant="h6" fontWeight="bold">Video Teaser</Typography>
-                </div>
-
-                {/* Video Upload Area */}
+                {/* Video 1 */}
+                <Typography variant="subtitle2" sx={{ mb: 1, fontWeight: 'bold' }}>Video 1</Typography>
                 {!input.video && !existingVideo ? (
-                  <div className="upload-area" style={{ minHeight: 150 }}>
+                  <div className="upload-area" style={{ minHeight: 150, marginBottom: 20 }}>
                     <label htmlFor="video-upload" style={{ display: 'block', width: '100%', height: '100%' }}>
                       <CloudUploadIcon sx={{ fontSize: 28, mb: 0.5, color: '#f59e0b' }} />
                       <Typography variant="body1" sx={{ color: '#334155', fontWeight: 600, mb: 0 }}>
-                        Upload Video
+                        Upload Video 1
                       </Typography>
                       <Typography variant="caption" color="text.secondary" sx={{ display: 'block' }}>
                         MP4, WebM (Max 50MB)
@@ -553,7 +568,7 @@ export default function UpdateAuction() {
                     </label>
                   </div>
                 ) : (
-                  <Box sx={{ mt: 2 }}>
+                  <Box sx={{ mt: 2, mb: 4 }}>
                     {(input.video || existingVideo) && (
                       <Box sx={{ position: 'relative', borderRadius: 2, overflow: 'hidden', bgcolor: '#000', mb: 2 }}>
                         <video
@@ -584,10 +599,67 @@ export default function UpdateAuction() {
                     {/* Existing video specific controls */}
                     {existingVideo && !input.video && (
                       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', p: 1, bgcolor: '#f8fafc', borderRadius: 2 }}>
-                        <Typography variant="caption" fontWeight="bold" color="text.secondary">CURRENT VIDEO</Typography>
+                        <Typography variant="caption" fontWeight="bold" color="text.secondary">CURRENT VIDEO 1</Typography>
                         <input id="video-replace" hidden type="file" accept="video/*" onChange={handleVideo} />
                         <label htmlFor="video-replace">
-                          <Button component="span" size="small" variant="outlined">Replace Video</Button>
+                          <Button component="span" size="small" variant="outlined">Replace Video 1</Button>
+                        </label>
+                      </Box>
+                    )}
+                  </Box>
+                )}
+
+                {/* Video 2 */}
+                <Typography variant="subtitle2" sx={{ mb: 1, fontWeight: 'bold' }}>Video 2</Typography>
+                {!input.video2 && !existingVideo2 ? (
+                  <div className="upload-area" style={{ minHeight: 150 }}>
+                    <label htmlFor="video-upload-2" style={{ display: 'block', width: '100%', height: '100%' }}>
+                      <CloudUploadIcon sx={{ fontSize: 28, mb: 0.5, color: '#f59e0b' }} />
+                      <Typography variant="body1" sx={{ color: '#334155', fontWeight: 600, mb: 0 }}>
+                        Upload Video 2
+                      </Typography>
+                      <Typography variant="caption" color="text.secondary" sx={{ display: 'block' }}>
+                        MP4, WebM (Max 50MB)
+                      </Typography>
+                      <input id="video-upload-2" hidden type="file" accept="video/*" onChange={handleVideo2} />
+                    </label>
+                  </div>
+                ) : (
+                  <Box sx={{ mt: 2 }}>
+                    {(input.video2 || existingVideo2) && (
+                      <Box sx={{ position: 'relative', borderRadius: 2, overflow: 'hidden', bgcolor: '#000', mb: 2 }}>
+                        <video
+                          width="100%"
+                          controls
+                          src={input.video2 ? URL.createObjectURL(input.video2) : existingImageUrl(existingVideo2)}
+                          style={{ display: 'block' }}
+                        />
+                        {input.video2 && (
+                          <IconButton
+                            size="small"
+                            onClick={removeNewVideo2}
+                            sx={{
+                              position: 'absolute',
+                              top: 8,
+                              right: 8,
+                              bgcolor: 'rgba(255,255,255,0.9)',
+                              '&:hover': { bgcolor: '#fee2e2' },
+                              zIndex: 2
+                            }}
+                          >
+                            <DeleteIcon sx={{ fontSize: 16, color: '#ef4444' }} />
+                          </IconButton>
+                        )}
+                      </Box>
+                    )}
+
+                    {/* Existing video 2 specific controls */}
+                    {existingVideo2 && !input.video2 && (
+                      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', p: 1, bgcolor: '#f8fafc', borderRadius: 2 }}>
+                        <Typography variant="caption" fontWeight="bold" color="text.secondary">CURRENT VIDEO 2</Typography>
+                        <input id="video-replace-2" hidden type="file" accept="video/*" onChange={handleVideo2} />
+                        <label htmlFor="video-replace-2">
+                          <Button component="span" size="small" variant="outlined">Replace Video 2</Button>
                         </label>
                       </Box>
                     )}

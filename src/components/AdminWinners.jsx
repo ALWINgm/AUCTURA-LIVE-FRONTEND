@@ -153,7 +153,7 @@ export default function AdminWinners() {
   };
 
   return (
-    <Container maxWidth="xl" sx={{ py: 4 }}>
+    <Container maxWidth="xl" sx={{ py: 4, bgcolor: '#fff', minHeight: '100vh' }}>
       <ToastContainer position="top-right" autoClose={2500} />
 
       {/* HEADER */}

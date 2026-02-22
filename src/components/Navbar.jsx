@@ -46,10 +46,10 @@ function SellButton({ onClick }) {
     >
       <span className="sell-btn-ring">
         <span className="sell-btn-inner">
-          <AddIcon fontSize="small" sx={{ width: 18, height: 18 }} />
+          <AddIcon fontSize="small" sx={{ width: 20, height: 20, color: "#ff0099" }} />
         </span>
       </span>
-      <span className="sell-btn-text">SELL</span>
+      <span className="sell-btn-text">SELL </span>
     </button>
   );
 }

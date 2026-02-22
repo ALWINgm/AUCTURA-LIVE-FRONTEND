@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import {
   Routes,
   Route,
@@ -96,6 +96,45 @@ import { AnimatePresence } from "framer-motion";
 export default function App() {
   const location = useLocation();
   const navigate = useNavigate();
+
+  // 💎 Branding Synchronization (Theme & Structure)
+  useEffect(() => {
+    const applyBranding = () => {
+      const rawUser = sessionStorage.getItem("user");
+      let theme = "theme-vault";
+      let layout = "layout-cinematic";
+
+      if (rawUser) {
+        try {
+          const user = JSON.parse(rawUser);
+          if (user.theme) theme = user.theme;
+          if (user.layout) layout = user.layout;
+
+          // Apply Custom Branding if active
+          if (theme === "theme-custom" && user.customBranding) {
+            const { primary, bg, accent } = user.customBranding;
+            document.documentElement.style.setProperty('--primary', primary || "#2563EB");
+            document.documentElement.style.setProperty('--bg-main', bg || "#0A0A0C");
+            document.documentElement.style.setProperty('--accent', accent || "#6366F1");
+            document.documentElement.style.setProperty('--primary-glow', `${primary}35`);
+          } else {
+            // Reset to CSS defaults if not custom
+            document.documentElement.style.removeProperty('--primary');
+            document.documentElement.style.removeProperty('--bg-main');
+            document.documentElement.style.removeProperty('--accent');
+            document.documentElement.style.removeProperty('--primary-glow');
+          }
+        } catch (e) {
+          console.error("Branding sync error:", e);
+        }
+      }
+
+      document.body.className = "";
+      document.body.classList.add(theme, layout);
+    };
+
+    applyBranding();
+  }, [location.pathname]); // Re-sync on route change
 
   return (
     <div className="app-root">

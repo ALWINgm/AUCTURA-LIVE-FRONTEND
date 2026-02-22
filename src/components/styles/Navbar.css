@@ -1,8 +1,8 @@
 /* ---------- GLASS NAV ---------- */
 .nav-glass {
-  background: rgba(255, 255, 255, 0.75) !important;
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  background: var(--glass) !important;
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--glass-border);
 }
 
 /* ---------- TOOLBAR ---------- */
@@ -34,10 +34,11 @@
 .nav-search-inner {
   display: flex;
   align-items: center;
-  background: rgba(255, 255, 255, 0.9);
-  border-radius: 30px;
-  padding: 4px 8px;
+  background: var(--bg-accent, #fff);
+  border-radius: var(--radius-lg);
+  padding: 4px 12px;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--glass-border);
 }
 
 .nav-location {
@@ -50,9 +51,10 @@
 }
 
 .nav-search-btn {
-  background: linear-gradient(135deg, #1976d2, #64b5f6);
+  background: var(--primary);
   color: white;
   margin-left: 6px;
+  border-radius: 50%;
 }
 
 /* ---------- RIGHT ---------- */
@@ -73,7 +75,7 @@
 }
 
 .btn-soft:hover {
-  background: rgba(25, 118, 210, 0.12) !important;
+  background: var(--primary-glow) !important;
   transform: translateY(-1px);
 }
 
@@ -190,14 +192,14 @@
 
 /* ---------- AVATAR ---------- */
 .nav-avatar {
-  background: linear-gradient(135deg, #1976d2, #64b5f6);
+  background: var(--primary);
   color: #fff;
   width: 34px;
   height: 34px;
 }
 
 /* ============================
-   ULTRA-COLORFUL SELL BUTTON
+   ULTRA-COLORFUL RGB SELL BUTTON
    ============================ */
 
 /* Outer pill */
@@ -216,21 +218,25 @@
   overflow: visible;
 }
 
-/* SUPER colorful animated ring */
+/* SUPER colorful RGB animated ring */
 .sell-btn-ring {
   position: relative;
   width: 42px;
   height: 42px;
   border-radius: 50%;
   padding: 3px;
-  background: conic-gradient(#ff0099,
-      #ff6600,
-      #ffee00,
-      #33dd00,
-      #00ddff,
-      #6633ff,
-      #ff0099);
-  animation: spinRing 3s linear infinite;
+  background: linear-gradient(45deg,
+      #ff0000,
+      #ff7300,
+      #fffb00,
+      #48ff00,
+      #00ffd5,
+      #002bff,
+      #7a00ff,
+      #ff00c8,
+      #ff0000);
+  background-size: 400%;
+  animation: glowing-rgb 20s linear infinite;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -260,13 +266,14 @@
 .sell-btn-ring::before {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: -2px;
   border-radius: 50%;
-  filter: blur(10px);
   background: inherit;
-  opacity: 0.55;
-  animation: spinRing 3s linear infinite reverse;
+  filter: blur(8px);
+  opacity: 0.6;
   z-index: -1;
+  animation: inherit;
+  /* Sync with parent */
 }
 
 /* Inner icon circle */
@@ -279,6 +286,7 @@
   justify-content: center;
   align-items: center;
   box-shadow: inset 0 0 4px rgba(0, 0, 0, 0.15);
+  z-index: 1;
 }
 
 /* Text */
@@ -286,23 +294,58 @@
   font-weight: 800;
   font-size: 15px;
   letter-spacing: 1px;
-  color: #0055ff;
-  /* nice vivid blue */
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  background: linear-gradient(45deg,
+      #ff0000,
+      #002bff,
+      #ff00c8);
+  background-size: 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: glowing-text 6s ease infinite;
 }
 
 /* Hover effects */
 .sell-btn-root:hover {
   transform: translateY(-3px) scale(1.04);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
 }
 
 .sell-btn-ring:hover {
-  filter: brightness(1.12);
+  filter: brightness(1.2);
 }
 
-/* Rotate animation */
-@keyframes spinRing {
+/* RGB Animation Keyframes */
+@keyframes glowing-rgb {
+  0% {
+    background-position: 0 0;
+  }
+
+  50% {
+    background-position: 400% 0;
+  }
+
+  100% {
+    background-position: 0 0;
+  }
+}
+
+@keyframes glowing-text {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Icon Rotation Animation */
+@keyframes spinIcon {
   0% {
     transform: rotate(0deg);
   }
@@ -310,4 +353,8 @@
   100% {
     transform: rotate(360deg);
   }
+}
+
+.sell-btn-inner svg {
+  animation: spinIcon 3s linear infinite;
 }

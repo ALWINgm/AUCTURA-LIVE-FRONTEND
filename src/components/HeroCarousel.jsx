@@ -140,7 +140,12 @@ export default function HeroCarousel({
   return (
     <Box
       className="hero-root"
-      sx={{ "--hero-height": height }}
+      sx={{
+        "--hero-height": height,
+        borderRadius: 'var(--radius-md)',
+        transition: 'all 0.5s cubic-bezier(0.4, 0, 0.2, 1)',
+        overflow: 'hidden'
+      }}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onTouchStart={onTouchStart}

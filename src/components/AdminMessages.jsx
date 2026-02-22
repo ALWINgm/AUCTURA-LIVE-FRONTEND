@@ -68,11 +68,12 @@ export default function AdminMessages() {
     });
 
     return (
-        <Container maxWidth="lg" sx={{ py: 6 }}>
+        <Container maxWidth="xl" sx={{ py: 6, bgcolor: '#fff', minHeight: '100vh' }}>
             <ToastContainer />
-            <Typography variant="h4" fontWeight={900} gutterBottom sx={{ mb: 4 }}>
+            <Typography variant="h4" fontWeight={900} gutterBottom sx={{ mb: 4, color: '#1a1c20' }}>
                 User Inquiries & Complaints
             </Typography>
+            {/* ... rest of the component content ... */}
 
             <Paper sx={{ p: 2, mb: 4, borderRadius: 2 }}>
                 <Stack direction={{ xs: 'column', md: 'row' }} spacing={2}>

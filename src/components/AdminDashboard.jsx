@@ -14,7 +14,7 @@ export default function AdminDashboard() {
   const navigate = useNavigate();
 
   return (
-    <Box sx={{ p: 4 }}>
+    <Box sx={{ p: 4, bgcolor: "#fff", minHeight: "100vh", color: "#1e293b" }}>
       {/* HEADER */}
       <Typography variant="h4" fontWeight={700} gutterBottom>
         Admin Dashboard

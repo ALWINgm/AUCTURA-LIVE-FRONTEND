@@ -156,7 +156,7 @@ export default function AdminOfficers() {
     };
 
     return (
-        <Box sx={{ p: 4 }}>
+        <Box sx={{ p: 4, bgcolor: '#fff', minHeight: '100vh' }}>
             <Box display="flex" justifyContent="space-between" mb={3} alignItems="center">
                 <Box>
                     <Typography variant="h5" fontWeight={700} gutterBottom>

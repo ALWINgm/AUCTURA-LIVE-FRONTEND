@@ -1,19 +1,20 @@
 .auction-page {
-  max-width: 1100px;
+  max-width: 1600px;
   margin: auto;
   padding: 20px;
-  font-family: "Poppins", sans-serif;
+  background-color: var(--bg-main);
+  min-height: 100vh;
+  font-family: inherit;
   display: flex;
   flex-direction: column;
   gap: 22px;
 }
 
-/* Main Image Card */
 .main-image-card {
-  border-radius: 18px;
+  border-radius: var(--radius-lg);
   overflow: hidden;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
-  background: #fff;
+  background: var(--bg-card);
 }
 
 .image-container {
@@ -101,10 +102,9 @@
   box-shadow: 0 0 12px rgba(63, 81, 181, 0.3);
 }
 
-/* Auction Info Card */
 .info-card {
-  border-radius: 16px;
-  background: #fff;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
   padding-bottom: 8px;
 }
@@ -149,7 +149,7 @@
 .bid-box .bid-value {
   font-size: 1.7rem;
   font-weight: 800;
-  color: #3f51b5;
+  color: var(--primary);
 }
 
 .timer-box .timer-value {
@@ -164,12 +164,11 @@
   color: #222;
 }
 
-/* Bid Card */
 .bid-card {
-  border-radius: 16px;
-  background: #fff;
-  box-shadow: 0 6px 20px rgba(63, 81, 181, 0.12);
-  border-left: 6px solid #3f51b5;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  border-left: 6px solid var(--primary);
 }
 
 .section-heading {

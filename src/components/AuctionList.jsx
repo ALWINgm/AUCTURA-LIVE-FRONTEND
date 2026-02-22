@@ -5,14 +5,16 @@ import {
   CardMedia,
   CardContent,
   Typography,
-  IconButton,
   Box,
-  Chip,
   Snackbar,
-  Alert
+  Alert,
+  Dialog,
+  DialogContent,
+  IconButton,
+  Button
 } from "@mui/material";
-import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
-import FavoriteIcon from "@mui/icons-material/Favorite";
+import CloseIcon from "@mui/icons-material/Close";
+
 import StarIcon from "@mui/icons-material/Star";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
@@ -41,9 +43,10 @@ export default function AuctionList() {
   const [allAuctions, setAllAuctions] = useState([]);
   const [auctions, setAuctions] = useState([]);
   const [time, setTime] = useState(Date.now());
-  const [wishlist, setWishlist] = useState({});
   const [activeCategory, setActiveCategory] = useState("all");
   const [toast, setToast] = useState({ open: false, message: "" });
+  const [showPromo, setShowPromo] = useState(false);
+
 
   const placeholder = "/placeholder.png";
 
@@ -55,15 +58,23 @@ export default function AuctionList() {
      WELCOME MESSAGE (ONCE)
   ========================================== */
   useEffect(() => {
-    const shown = sessionStorage.getItem("welcomeShown");
-    if (!shown) {
-      const raw = sessionStorage.getItem("user");
-      if (raw) {
+    const raw = sessionStorage.getItem("user");
+    if (raw) {
+      const shownWelcome = sessionStorage.getItem("welcomeShown");
+      const shownPromo = sessionStorage.getItem("promoShown");
+
+      if (!shownWelcome) {
         try {
           const user = JSON.parse(raw);
           showToast(`Welcome ${user.FullName || "User"} 👋`);
           sessionStorage.setItem("welcomeShown", "true");
         } catch { }
+      }
+
+      if (!shownPromo) {
+        // Delay popup slightly for better UX
+        setTimeout(() => setShowPromo(true), 1500);
+        sessionStorage.setItem("promoShown", "true");
       }
     }
   }, []);
@@ -149,13 +160,6 @@ export default function AuctionList() {
     return `${d}d ${h}h ${m}m ${s}s`;
   };
 
-  const toggleWishlist = (id) => {
-    setWishlist((prev) => {
-      const next = { ...prev };
-      next[id] ? delete next[id] : (next[id] = true);
-      return next;
-    });
-  };
 
   const openDetails = (a) => {
     navigate(`/auctions/${a._id}`, { state: { auction: a } });
@@ -205,6 +209,24 @@ export default function AuctionList() {
     }));
   }, [allAuctions]);
 
+  const promoAuction = React.useMemo(() => {
+    if (!allAuctions.length) return null;
+    const now = new Date();
+    // Prioritize auctions that haven't started yet
+    const upcoming = allAuctions.filter(a => new Date(a.startTime) > now);
+    if (upcoming.length) return upcoming[0];
+    // Fallback to active auctions (ending soonest)
+    const active = allAuctions.filter(a => {
+      const end = a.endTime || a.auctionEnd || a.end;
+      return new Date(end) > now;
+    }).sort((a, b) => {
+      const endA = new Date(a.endTime || a.auctionEnd || a.end);
+      const endB = new Date(b.endTime || b.auctionEnd || b.end);
+      return endA - endB;
+    });
+    return active[0] || allAuctions[0];
+  }, [allAuctions]);
+
   return (
     <Box className="alist-root">
       {/* TOAST */}
@@ -239,6 +261,56 @@ export default function AuctionList() {
 
       {/* HERO */}
       <HeroCarousel slides={heroSlides} height="380px" autoplay />
+
+      {/* PROMO POPUP */}
+      <Dialog
+        open={showPromo && !!promoAuction}
+        onClose={() => setShowPromo(false)}
+        maxWidth="xs"
+        className="alist-promo-modal"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <DialogContent sx={{ p: 0 }}>
+          <Box className="alist-promo-card compact">
+            <Box className="alist-promo-left">
+              <span className="alist-promo-badge">Upcoming</span>
+              <Typography className="alist-promo-main-title">
+                {promoAuction?.pname?.includes(' ') ? (
+                  <>
+                    {promoAuction.pname.split(' ')[0]} <span>{promoAuction.pname.split(' ').slice(1).join(' ')}</span>
+                  </>
+                ) : (
+                  <span>{promoAuction?.pname}</span>
+                )}
+              </Typography>
+
+              <Box className="alist-promo-actions">
+                <Button
+                  className="alist-promo-primary"
+                  variant="contained"
+                  fullWidth
+                  onClick={() => openDetails(promoAuction)}
+                >
+                  View Details
+                </Button>
+                <Button
+                  className="alist-promo-link-btn"
+                  onClick={() => setShowPromo(false)}
+                >
+                  Dismiss
+                </Button>
+              </Box>
+            </Box>
+
+            <Box
+              className="alist-promo-right"
+              sx={{
+                backgroundImage: `url('${promoAuction?.images?.[0] ? `${api.defaults.baseURL}/uploads/${promoAuction.images[0]}` : placeholder}')`
+              }}
+            />
+          </Box>
+        </DialogContent>
+      </Dialog>
 
       <Typography variant="h5" sx={{ mt: 3, mb: 2, fontWeight: 700 }}>
         All Auctions
@@ -287,12 +359,19 @@ export default function AuctionList() {
                 className="alist-card"
                 key={a._id}
                 onClick={() => openDetails(a)}
-                sx={{ opacity: isEnded ? 0.7 : 1, transition: 'all 0.3s' }}
+                sx={{
+                  opacity: isEnded ? 0.7 : 1,
+                  transition: 'all 0.5s cubic-bezier(0.4, 0, 0.2, 1)',
+                  background: 'var(--bg-card)',
+                  color: 'var(--text-main)',
+                  borderRadius: 'var(--radius-md)',
+                  overflow: 'hidden'
+                }}
               >
                 {/* Status Ribbons */}
-                {isUpcoming && <div className="alist-ribbon--pill" style={{ background: '#3b82f6' }}>Upcoming</div>}
+                {isUpcoming && <div className="alist-ribbon--pill" style={{ background: 'var(--accent)' }}>Upcoming</div>}
                 {isActive && !isEnded && (end - now <= 3600000) && <div className="alist-ribbon--pill">Ending Soon</div>}
-                {isEnded && <div className="alist-ribbon--pill" style={{ background: '#64748b' }}>Closed</div>}
+                {isEnded && <div className="alist-ribbon--pill" style={{ background: 'var(--text-dim)' }}>Closed</div>}
 
                 <Box className="alist-media-wrap">
                   <CardMedia
@@ -301,21 +380,6 @@ export default function AuctionList() {
                     image={img}
                   />
 
-                  <Box className="alist-wishlist">
-                    <IconButton
-                      size="small"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        toggleWishlist(a._id);
-                      }}
-                    >
-                      {wishlist[a._id] ? (
-                        <FavoriteIcon sx={{ color: "red" }} />
-                      ) : (
-                        <FavoriteBorderIcon />
-                      )}
-                    </IconButton>
-                  </Box>
                 </Box>
 
                 <CardContent className="alist-content">

@@ -11,7 +11,8 @@ import {
   TextField,
   Chip,
   IconButton,
-  Badge
+  Badge,
+  Grid
 } from "@mui/material";
 import EditIcon from "@mui/icons-material/Edit";
 import SaveIcon from "@mui/icons-material/Save";
@@ -146,6 +147,43 @@ export default function Profile() {
     }, 800);
   };
 
+  const handleUpdatePreference = async (key, value) => {
+    try {
+      const res = await api.put("/api/users/profile", { [key]: value });
+      if (res.data?.user) {
+        const updatedUser = { ...user, ...res.data.user };
+        setUser(updatedUser);
+        sessionStorage.setItem("user", JSON.stringify(updatedUser));
+
+        // Immediate visual update
+        const theme = updatedUser.theme || "theme-vault";
+        const layout = updatedUser.layout || "layout-cinematic";
+
+        // Reset custom properties if not on theme-custom
+        if (theme !== "theme-custom") {
+          document.documentElement.style.removeProperty('--primary');
+          document.documentElement.style.removeProperty('--bg-main');
+          document.documentElement.style.removeProperty('--accent');
+          document.documentElement.style.removeProperty('--primary-glow');
+        } else if (updatedUser.customBranding) {
+          const { primary, bg, accent } = updatedUser.customBranding;
+          document.documentElement.style.setProperty('--primary', primary || "#2563EB");
+          document.documentElement.style.setProperty('--bg-main', bg || "#0A0A0C");
+          document.documentElement.style.setProperty('--accent', accent || "#6366F1");
+          document.documentElement.style.setProperty('--primary-glow', `${primary}35`);
+        }
+
+        document.body.className = "";
+        document.body.classList.add(theme, layout);
+
+        toast.success(`${key.charAt(0).toUpperCase() + key.slice(1)} updated`);
+      }
+    } catch (err) {
+      console.error(err);
+      toast.error(`Failed to update ${key}`);
+    }
+  };
+
   const handleAvatarUpload = async (e) => {
     const file = e.target.files[0];
     if (!file) return;
@@ -198,13 +236,12 @@ export default function Profile() {
           <source src="/src/assets/wind-grass.mp4" type="video/mp4" />
         </video>
 
-        {/* 🎨 SUBTLE GREEN TINT */}
+        {/* 🎨 DYNAMIC TINT */}
         <Box
           sx={{
             position: "absolute",
             inset: 0,
-            background:
-              "linear-gradient(120deg, rgba(60,120,80,0.22), rgba(20,40,30,0.1))",
+            background: `linear-gradient(120deg, var(--primary-glow), rgba(0,0,0,0.1))`,
             zIndex: 1
           }}
         />
@@ -235,10 +272,10 @@ export default function Profile() {
               sx={{
                 width: 680,
                 minHeight: 620,
-                borderRadius: 6,
-                background:
-                  "linear-gradient(135deg, rgba(255, 255, 255, 0.13), rgba(255,255,255,0.18))",
-                backdropFilter: "blur(10px)",
+                borderRadius: "var(--radius-lg)",
+                background: "var(--bg-card)",
+                backdropFilter: "var(--glass-blur)",
+                border: "1px solid var(--glass-border)",
                 boxShadow: "0 40px 100px rgba(0,0,0,0.35)",
                 overflow: "hidden"
               }}
@@ -248,8 +285,7 @@ export default function Profile() {
                 sx={{
                   p: 4,
                   textAlign: "center",
-                  background:
-                    "linear-gradient(135deg, rgba(25, 118, 210, 0.66), rgba(100, 180, 246, 0.55))",
+                  background: "linear-gradient(135deg, var(--primary), var(--accent))",
                   color: "#fff"
                 }}
               >
@@ -343,6 +379,160 @@ export default function Profile() {
                       />
                     );
                   })}
+                </Stack>
+
+                <Divider sx={{ my: 4 }} />
+
+                {/* 🎨 BRANDING & CUSTOMIZATION */}
+                <Typography variant="overline" sx={{ color: "text.secondary", mb: 2, display: 'block', letterSpacing: 2, fontWeight: 700 }}>
+                  Dossier Personalization
+                </Typography>
+
+                <Stack spacing={3}>
+                  {/* VISUAL IDENTITY (THEME) */}
+                  <Box>
+                    <Typography variant="body2" sx={{ mb: 1.5, fontWeight: 600 }}>Visual Identity (Aesthetics)</Typography>
+                    <Grid container spacing={1.5}>
+                      {[
+                        { id: "theme-vault", name: "Vault", color: "#2563EB" },
+                        { id: "theme-inferno", name: "Inferno", color: "#EF4444" },
+                        { id: "theme-arctic", name: "Arctic", color: "#0F172A" },
+                        { id: "theme-forest", name: "Forest", color: "#10B981" },
+                        { id: "theme-solar", name: "Solar", color: "#F59E0B" },
+                        { id: "theme-oceanic", name: "Oceanic", color: "#06B6D4" },
+                        { id: "theme-royal", name: "Royal", color: "#8B5CF6" },
+                        { id: "theme-sapphire", name: "Sapphire", color: "#2563EB" },
+                        { id: "theme-custom", name: "Custom", color: user.customBranding?.primary || "#FFFFFF" }
+                      ].map((t) => (
+                        <Grid item xs={3} key={t.id}>
+                          <Box
+                            onClick={() => handleUpdatePreference("theme", t.id)}
+                            sx={{
+                              p: 1.5,
+                              borderRadius: 2,
+                              cursor: "pointer",
+                              border: "2px solid",
+                              borderColor: user.theme === t.id ? (t.id === 'theme-custom' ? 'var(--primary)' : t.color) : "rgba(255,255,255,0.05)",
+                              background: user.theme === t.id ? (t.id === 'theme-custom' ? 'var(--primary-glow)' : `${t.color}15`) : "rgba(255,255,255,0.02)",
+                              textAlign: 'center',
+                              transition: 'all 0.2s',
+                              '&:hover': { background: "rgba(255,255,255,0.05)", transform: 'translateY(-2px)' }
+                            }}
+                          >
+                            <Box sx={{
+                              width: 12, height: 12, borderRadius: '50%',
+                              bgcolor: t.id === 'theme-custom' ? 'var(--primary)' : t.color,
+                              mx: 'auto', mb: 1,
+                              border: t.id === 'theme-arctic' ? '1px solid #ddd' : 'none'
+                            }} />
+                            <Typography variant="caption" sx={{ display: 'block', fontWeight: 700, fontSize: '0.65rem', color: user.theme === t.id ? 'var(--text-main)' : 'var(--text-dim)' }}>{t.name}</Typography>
+                          </Box>
+                        </Grid>
+                      ))}
+                    </Grid>
+
+                    {/* Custom Color Pickers */}
+                    {user.theme === "theme-custom" && (
+                      <Box sx={{ mt: 2, p: 2, borderRadius: 2, background: 'var(--glass)', border: '1px solid var(--glass-border)' }}>
+                        <Typography variant="caption" sx={{ mb: 2, display: 'block', fontWeight: 700, color: 'var(--primary)' }}>Bespoke Brand Palette</Typography>
+                        <Grid container spacing={2}>
+                          {[
+                            { key: 'primary', label: 'Primary' },
+                            { key: 'bg', label: 'Background' },
+                            { key: 'accent', label: 'Accent' }
+                          ].map(cp => (
+                            <Grid item xs={4} key={cp.key}>
+                              <Typography variant="caption" sx={{ display: 'block', mb: 0.5, fontSize: '0.6rem', color: 'var(--text-dim)' }}>{cp.label}</Typography>
+                              <input
+                                type="color"
+                                value={user.customBranding?.[cp.key] || (cp.key === 'bg' ? '#0A0A0C' : '#2563EB')}
+                                onChange={(e) => {
+                                  const newBranding = {
+                                    ...(user.customBranding || { primary: '#2563EB', bg: '#0A0A0C', accent: '#6366F1' }),
+                                    [cp.key]: e.target.value
+                                  };
+                                  // Update preference debounced would be better, but for now immediate
+                                  handleUpdatePreference('customBranding', newBranding);
+                                }}
+                                style={{
+                                  width: '100%',
+                                  height: '30px',
+                                  border: 'none',
+                                  borderRadius: '4px',
+                                  cursor: 'pointer',
+                                  background: 'transparent'
+                                }}
+                              />
+                            </Grid>
+                          ))}
+                        </Grid>
+                      </Box>
+                    )}
+                  </Box>
+
+                  {/* STRUCTURAL IDENTITY (LAYOUT) */}
+                  <Box>
+                    <Typography variant="body2" sx={{ mb: 1.5, fontWeight: 600 }}>Structural Identity (Geometry)</Typography>
+
+                    <Grid container spacing={1.5}>
+                      {[
+                        { id: "layout-cinematic", name: "Cinematic", desc: "Rounded & Spacious" },
+                        { id: "layout-technical", name: "Technical", desc: "Sharp & Compact" },
+                        { id: "layout-minimalist", name: "Minimalist", desc: "Refined Balance" },
+                        { id: "layout-brutalist", name: "Brutalist", desc: "Bold & Blocky" },
+                        { id: "layout-organic", name: "Organic", desc: "Fluid Curves" }
+                      ].map((l) => (
+                        <Grid item xs={4} key={l.id}>
+                          <Box
+                            onClick={() => handleUpdatePreference("layout", l.id)}
+                            sx={{
+                              p: 1.5,
+                              borderRadius: 2,
+                              cursor: "pointer",
+                              border: "2px solid",
+                              textAlign: "center",
+                              borderColor:
+                                user.layout === l.id
+                                  ? "var(--primary)"
+                                  : "rgba(255,255,255,0.05)",
+                              background:
+                                user.layout === l.id
+                                  ? "var(--primary-glow)"
+                                  : "rgba(255,255,255,0.02)",
+                              transition: "all 0.2s",
+                              "&:hover": {
+                                background: "rgba(255,255,255,0.05)",
+                                transform: "translateY(-2px)"
+                              }
+                            }}
+                          >
+                            <Typography
+                              variant="caption"
+                              sx={{
+                                display: "block",
+                                fontWeight: 700,
+                                fontSize: "0.65rem",
+                                color: "var(--text-main)"
+                              }}
+                            >
+                              {l.name}
+                            </Typography>
+                            <Typography
+                              variant="caption"
+                              sx={{
+                                fontSize: "0.55rem",
+                                color: "var(--text-dim)",
+                                display: "block"
+                              }}
+                            >
+                              {l.desc}
+                            </Typography>
+                          </Box>
+                        </Grid>
+                      ))}
+                    </Grid>
+
+                  </Box>
                 </Stack>
 
                 <Divider sx={{ my: 4 }} />

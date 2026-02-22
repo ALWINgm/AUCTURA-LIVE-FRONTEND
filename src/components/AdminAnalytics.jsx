@@ -154,7 +154,7 @@ export default function AdminCommandCenter() {
           </Container>
         </Box>
         {/* TOP STAT CARDS */}
-        <Grid container spacing={3} mb={4}>
+        <Grid container spacing={3} mb={8}>
           {[
             { label: "Total Revenue", value: `₹${stats.totalRevenue.toLocaleString()}`, icon: <AttachMoney />, color: "#00F2FF" },
             { label: "Total Auctions", value: stats.totalAuctions, icon: <Gavel />, color: "#7B61FF" },
@@ -175,7 +175,7 @@ export default function AdminCommandCenter() {
           ))}
         </Grid>
 
-        <Grid container spacing={3}>
+        <Grid container spacing={3} rowSpacing={8}>
 
           {/* REVENUE AREA CHART */}
           <Grid item xs={12} lg={8}>
@@ -236,7 +236,7 @@ export default function AdminCommandCenter() {
                 <Box
                   sx={{
                     position: "absolute",
-                    top: "55%",
+                    top: "45%",
                     left: "50%",
                     transform: "translate(-50%, -50%)",
                     textAlign: "center"

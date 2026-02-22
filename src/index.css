@@ -1,212 +1,250 @@
 /* ======================================================
-   GLOBAL RESET
-====================================================== */
-* {
-  box-sizing: border-box;
+   THE AUCTURA DESIGN SYSTEM (DYNAMIC LUXURY)
+   ====================================================== */
+
+:root {
+  font-family: 'Inter', 'Outfit', system-ui, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  /* --- CORE COLORS (FALLBACK: VAULT DARK) --- */
+  --bg-main: #0A0A0C;
+  --bg-accent: #111114;
+  --bg-card: rgba(255, 255, 255, 0.03);
+
+  --primary: #2563EB;
+  --primary-glow: rgba(37, 99, 235, 0.35);
+  --accent: #6366F1;
+
+  --text-main: #FAFAFA;
+  --text-dim: rgba(250, 250, 250, 0.6);
+  --text-inverse: #000000;
+
+  /* --- GLASS SYSTEM --- */
+  --glass: rgba(255, 255, 255, 0.04);
+  --glass-heavy: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-blur: blur(24px);
+
+  /* --- GEOMETRY --- */
+  --radius-lg: 32px;
+  --radius-md: 16px;
+  --radius-sm: 8px;
+  --spacing-unit: 1;
+
+  color-scheme: dark;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+
+  transition: background-color 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+    color 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-html,
+/* 🎨 LUXURY THEME PALETTES */
+
+body.theme-vault {
+  --bg-main: #0A0A0C;
+  --bg-accent: #111114;
+  --bg-card: rgba(255, 255, 255, 0.03);
+  --primary: #2563EB;
+  --primary-glow: rgba(37, 99, 235, 0.3);
+  --accent: #3B82F6;
+}
+
+body.theme-inferno {
+  --bg-main: #0B0404;
+  --bg-accent: #150808;
+  --bg-card: rgba(239, 68, 68, 0.04);
+  --primary: #EF4444;
+  --primary-glow: rgba(239, 68, 68, 0.25);
+  --accent: #F43F5E;
+  --glass-border: rgba(239, 68, 68, 0.15);
+}
+
+body.theme-arctic {
+  --bg-main: #F2F4F7;
+  --bg-accent: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --primary: #0F172A;
+  --primary-glow: rgba(15, 23, 42, 0.1);
+  --accent: #334155;
+  --text-main: #0F172A;
+  --text-dim: #64748B;
+  --glass: rgba(0, 0, 0, 0.02);
+  --glass-heavy: rgba(0, 0, 0, 0.05);
+  --glass-border: rgba(0, 0, 0, 0.08);
+  color-scheme: light;
+}
+
+body.theme-forest {
+  --bg-main: #060D0B;
+  --bg-accent: #0C1A16;
+  --bg-card: rgba(16, 185, 129, 0.04);
+  --primary: #10B981;
+  --primary-glow: rgba(16, 185, 129, 0.25);
+  --accent: #059669;
+  --glass-border: rgba(16, 185, 129, 0.12);
+}
+
+body.theme-solar {
+  --bg-main: #0D0B06;
+  --bg-accent: #1A1608;
+  --bg-card: rgba(245, 158, 11, 0.04);
+  --primary: #F59E0B;
+  --primary-glow: rgba(245, 158, 11, 0.25);
+  --accent: #D97706;
+  --glass-border: rgba(245, 158, 11, 0.15);
+}
+
+body.theme-oceanic {
+  --bg-main: #050B14;
+  --bg-accent: #0B1524;
+  --bg-card: rgba(6, 182, 212, 0.04);
+  --primary: #06B6D4;
+  --primary-glow: rgba(6, 182, 212, 0.25);
+  --accent: #0891B2;
+  --glass-border: rgba(6, 182, 212, 0.15);
+}
+
+body.theme-royal {
+  --bg-main: #0B0714;
+  --bg-accent: #150E24;
+  --bg-card: rgba(139, 92, 246, 0.04);
+  --primary: #8B5CF6;
+  --primary-glow: rgba(139, 92, 246, 0.25);
+  --accent: #7C3AED;
+  --glass-border: rgba(139, 92, 246, 0.15);
+}
+
+body.theme-sapphire {
+  --bg-main: #FFFFFF;
+  --bg-accent: #F0F7FF;
+  --bg-card: rgba(255, 255, 255, 0.35);
+  --primary: #2563EB;
+  --primary-glow: rgba(37, 99, 235, 0.08);
+  --accent: #3B82F6;
+  --text-main: #0F172A;
+  --text-dim: #64748B;
+  --glass: rgba(255, 255, 255, 0.5);
+  --glass-heavy: rgba(255, 255, 255, 0.8);
+  --glass-border: rgba(37, 99, 235, 0.1);
+  --glass-blur: blur(32px);
+  color-scheme: light;
+}
+
+
+/* 🏗️ STRUCTURAL IDENTITIES */
+
+body.layout-cinematic {
+  --radius-lg: 48px;
+  --radius-md: 24px;
+  --radius-sm: 14px;
+  --spacing-unit: 1.15;
+}
+
+body.layout-technical {
+  --radius-lg: 2px;
+  --radius-md: 1px;
+  --radius-sm: 0px;
+  --spacing-unit: 0.85;
+}
+
+body.layout-minimalist {
+  --radius-lg: 12px;
+  --radius-md: 8px;
+  --radius-sm: 4px;
+  --spacing-unit: 1;
+}
+
+body.layout-brutalist {
+  --radius-lg: 0px;
+  --radius-md: 0px;
+  --radius-sm: 0px;
+  --spacing-unit: 1.25;
+}
+
+body.layout-organic {
+  --radius-lg: 120px;
+  --radius-md: 60px;
+  --radius-sm: 30px;
+  --spacing-unit: 1.35;
+}
+
+
+/* --- GLOBAL SCROLLBAR --- */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-main);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--glass-heavy);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
 body {
   margin: 0;
-  padding: 0;
-  height: 100%;
-  font-family: "Poppins", sans-serif;
-
-  /* Footer color to avoid white gap */
-  background: #212121;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  overflow-x: hidden;
 }
 
-#root {
-  min-height: 100%;
-}
-
-/* ======================================================
-   APP FLEX LAYOUT
-====================================================== */
-
-
-.app-content {
-  flex: 1;
-  background: #ffffff;
-}
-
-/* ======================================================
-   LINKS & BUTTONS
-====================================================== */
 a {
-  text-decoration: none;
-  color: inherit;
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+
+a:hover {
+  color: #535bf2;
+}
+
+
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
 }
 
 button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
   cursor: pointer;
+  transition: border-color 0.25s;
 }
 
-/* ======================================================
-   FLIPKART STYLE FOOTER (EXACT)
-====================================================== */
-.fk-footer {
-  background: #212121;
-  color: #ffffff;
-  font-size: 12px;
-  margin: 0;
+button:hover {
+  border-color: #646cff;
 }
 
-/* ---------- TOP FOOTER ---------- */
-.fk-footer-top {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr) 1px repeat(2, 1fr);
-  gap: 24px;
-  padding: 40px 64px;
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
 }
 
-.fk-footer-top h4 {
-  color: #878787;
-  font-size: 12px;
-  margin-bottom: 12px;
-  font-weight: 600;
-}
-
-.fk-footer-top p {
-  margin: 6px 0;
-  cursor: pointer;
-  font-size: 12px;
-}
-
-.fk-footer-top p:hover {
-  text-decoration: underline;
-}
-
-.fk-footer-divider {
-  background: #454d5e;
-  width: 1px;
-}
-
-/* ---------- SOCIAL ICONS ---------- */
-.fk-social {
-  display: flex;
-  gap: 14px;
-  margin-top: 10px;
-}
-
-.fk-social-icon {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  border: 1px solid #878787;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #ffffff;
-  font-size: 13px;
-  transition: all 0.2s ease;
-}
-
-.fk-social-icon:hover {
-  background: #ffffff;
-  color: #212121;
-  border-color: #ffffff;
-}
-
-/* ---------- BOTTOM STRIP ---------- */
-.fk-footer-strip {
-  border-top: 1px solid #454d5e;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 14px 64px;
-  background: #212121;
-}
-
-.fk-strip-left {
-  display: flex;
-  gap: 28px;
-}
-
-.fk-strip-left span {
-  cursor: pointer;
-}
-
-.fk-strip-center {
-  color: #bdbdbd;
-}
-
-.fk-strip-right {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-}
-
-.fk-strip-right img {
-  height: 18px;
-  background: #ffffff;
-  padding: 2px 4px;
-  border-radius: 3px;
-}
-
-/* ======================================================
-   ABOUT PAGE
-====================================================== */
-.about-paragraph {
-  font-size: 14px;
-  line-height: 1.8;
-  color: #4a4a4a;
-  margin-bottom: 14px;
-  max-width: 900px;
-}
-
-/* ======================================================
-   TEAM / LEADERS
-====================================================== */
-.leader-card {
-  text-align: center;
-  cursor: pointer;
-}
-
-.leader-image-small {
-  width: 140px;
-  height: 140px;
-  object-fit: cover;
-  border-radius: 24px;
-  margin: 0 auto;
-  display: block;
-}
-
-.leader-name {
-  font-size: 15px;
-  font-weight: 600;
-  margin-top: 12px;
-}
-
-.leader-role {
-  font-size: 13px;
-  color: #666;
-}
-
-.leader-modal-image {
-  width: 160px;
-  height: 160px;
-  border-radius: 24px;
-  object-fit: cover;
-}
-
-/* ======================================================
-   MOBILE
-====================================================== */
-@media (max-width: 900px) {
-  .fk-footer-top {
-    grid-template-columns: repeat(2, 1fr);
-    padding: 30px 20px;
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
   }
 
-  .fk-footer-strip {
-    flex-direction: column;
-    gap: 10px;
-    text-align: center;
+  a:hover {
+    color: #747bff;
   }
 
-  .fk-strip-left {
-    justify-content: center;
-    flex-wrap: wrap;
+  button {
+    background-color: #f9f9f9;
   }
 }

@@ -249,11 +249,44 @@ export default function UserAuctions() {
         : <Box />
       </Stack>
 
-      <Tabs value={tab} onChange={(e, v) => setTab(v)} sx={{ mb: 3 }}>
-        <Tab value="all" label={`All (${counts.all})`} />
-        <Tab value="live" label={`Live (${counts.live})`} />
-        <Tab value="won" label={`Won (${counts.won})`} />
-      </Tabs>
+      <Box sx={{ mb: 3 }}>
+        <Tabs
+          value={tab}
+          onChange={(e, v) => setTab(v)}
+          variant="scrollable"
+          scrollButtons="auto"
+          sx={{
+            "& .MuiTabs-indicator": { display: "none" },
+            "& .MuiTab-root": {
+              textTransform: "none",
+              fontWeight: 600,
+              fontSize: "0.95rem",
+              minWidth: "auto",
+              px: 3,
+              py: 1,
+              mr: 1.5,
+              borderRadius: "var(--radius-lg)",
+              border: "none",
+              outline: "none !important",
+              backgroundColor: "var(--glass)",
+              color: "var(--text-dim)",
+              transition: "all 0.2s ease",
+              "&.Mui-selected": {
+                backgroundColor: "var(--primary)",
+                color: "#fff",
+                boxShadow: "0 4px 12px var(--primary-glow)",
+              },
+              "&:hover:not(.Mui-selected)": {
+                backgroundColor: "var(--glass-heavy)",
+              },
+            },
+          }}
+        >
+          <Tab value="all" label={`All (${counts.all})`} />
+          <Tab value="live" label={`Live (${counts.live})`} />
+          <Tab value="won" label={`Won (${counts.won})`} />
+        </Tabs>
+      </Box>
 
       {filtered.length === 0 ? (
         <Paper sx={{ p: 4 }}><Typography>No auctions found</Typography></Paper>
@@ -280,18 +313,26 @@ export default function UserAuctions() {
             const payment = a.payment || {};
 
             return (
-              <Grid item xs={12} sm={6} md={4} lg={3} key={id}>
+              <Grid item xs={12} sm={6} md={3} lg={2.4} key={id}>
                 <Card
                   className={`ua-card ${isWinner ? "ua-winner-highlight" : ""}`}
                   sx={{
-                    minHeight: 460,
+                    minHeight: 400,
                     display: "flex",
                     flexDirection: "column",
-                    borderRadius: 2,
+                    borderRadius: "var(--radius-md)",
+                    background: "var(--bg-card)",
+                    color: "var(--text-main)",
                     cursor: "pointer",
                     position: "relative",
-                    transition: 'transform 0.2s',
-                    '&:hover': { transform: 'translateY(-4px)' }
+                    transition: 'all 0.5s cubic-bezier(0.4, 0, 0.2, 1)',
+                    animation: 'fadeInUp 0.5s ease-out',
+                    border: '1px solid var(--glass-border)',
+                    '&:hover': { transform: 'translateY(-8px)', boxShadow: '0 12px 24px rgba(0,0,0,0.1)' },
+                    '@keyframes fadeInUp': {
+                      '0%': { opacity: 0, transform: 'translateY(20px)' },
+                      '100%': { opacity: 1, transform: 'translateY(0)' }
+                    }
                   }}
                   onClick={() => {
                     // if the current user is the winner (and not an admin), go straight to the Pay Now page

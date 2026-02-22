@@ -6,9 +6,8 @@
   width: 100%;
   height: var(--hero-height, 280px);
   overflow: hidden;
-  background: #f1f2f4;
-  /* Light gray bg like Flipkart */
-  /* border-radius: 4px; Flipkart preserves sharp edges usually, or very subtle */
+  background: var(--bg-main);
+  border-radius: var(--radius-md);
 }
 
 /* ======================================================
@@ -42,7 +41,7 @@
 .hero-img-bg {
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  background: linear-gradient(135deg, var(--bg-main) 0%, var(--bg-accent) 100%);
   z-index: 0;
 }
 
@@ -102,7 +101,7 @@
   padding: 40px;
   pointer-events: none;
   z-index: 5;
-  background: linear-gradient(90deg, rgba(0, 0, 0, 0.02) 0%, rgba(0, 0, 0, 0) 50%);
+  background: linear-gradient(90deg, var(--bg-main) 0%, transparent 60%);
 }
 
 .hero-inner {
@@ -131,34 +130,34 @@
    TEXT
 ====================================================== */
 .hero-title {
-  color: #212121;
-  /* Dark grey */
-  font-weight: 700 !important;
-  font-size: clamp(20px, 4vw, 32px) !important;
-  line-height: 1.2;
+  color: var(--text-main);
+  font-weight: 900 !important;
+  font-size: clamp(24px, 5vw, 42px) !important;
+  line-height: 1.1;
   margin-bottom: 8px;
+  text-transform: uppercase;
 }
 
 .hero-sub {
-  color: #555;
+  color: var(--text-dim);
   font-weight: 500;
-  font-size: clamp(14px, 1.5vw, 16px);
-  margin-bottom: 16px;
+  font-size: clamp(14px, 1.5vw, 18px);
+  margin-bottom: 24px;
 }
 
 /* ======================================================
    CTA
 ====================================================== */
 .hero-cta {
-  border-radius: 2px !important;
-  padding: 10px 24px !important;
-  font-weight: 600 !important;
-  background: #2874f0 !important;
-  /* Flipkart Blue */
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1) !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 12px 32px !important;
+  font-weight: 800 !important;
+  background: var(--primary) !important;
+  box-shadow: 0 8px 24px var(--primary-glow) !important;
   text-transform: uppercase !important;
   font-size: 14px !important;
   color: #fff !important;
+  border: none !important;
 }
 
 .hero-cta:hover {
@@ -173,39 +172,42 @@
   position: absolute;
   top: 14px;
   right: 14px;
-  background: rgba(0, 0, 0, 0.6);
-  color: #fff;
+  background: var(--glass-heavy);
+  color: var(--text-main);
   padding: 6px 12px;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   font-size: 13px;
   font-weight: 700;
   z-index: 6;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
 }
 
 .hero-top-badge.urgent {
-  background: #ff6161;
-  /* Soft Red */
+  background: #ff4d4f;
+  color: #fff;
 }
 
 .hero-top-badge.new {
-  background: #008c00;
-  /* Green */
+  background: var(--primary);
+  color: #fff;
 }
 
 .hero-top-left-timer {
   position: absolute;
   top: 14px;
   left: 14px;
-  padding: 6px 10px;
-  border-radius: 4px;
-  font-weight: 600;
-  background: #fff;
-  color: #333;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  font-weight: 800;
+  background: var(--bg-card);
+  color: var(--primary);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
   font-size: 13px;
   z-index: 6;
+  border: 1px solid var(--glass-border);
 }
 
 .hero-top-left-timer.urgent {
@@ -284,10 +286,11 @@
 }
 
 .hero-dot.active {
-  background: #fff;
-  transform: scale(1.2);
-  width: 10px;
-  height: 10px;
+  background: var(--primary);
+  transform: scale(1.3);
+  width: 24px;
+  height: 8px;
+  border-radius: 4px;
 }
 
 /* ======================================================

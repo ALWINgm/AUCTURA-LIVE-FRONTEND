@@ -1,0 +1,53 @@
+/* AdminAuction.css */
+
+.admin-auction-container {
+    background: #ffffff;
+    min-height: 100vh;
+    padding: 3rem 2rem;
+    font-family: 'Poppins', sans-serif;
+}
+
+.admin-auction-header {
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 2rem;
+    font-family: 'Playfair Display', serif;
+}
+
+.form-section-title {
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e2e8f0;
+    color: #0f172a;
+}
+
+.upload-area {
+    border: 2px dashed #cbd5e1;
+    border-radius: 12px;
+    padding: 2rem;
+    text-align: center;
+    background-color: #fafbfd;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    height: 180px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.upload-area:hover {
+    border-color: #8b5cf6;
+    background-color: #f5f3ff;
+}
+
+.action-btn-save {
+    background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+    box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.4);
+    font-weight: 600;
+}
+
+.action-btn-save:hover {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.4);
+}
